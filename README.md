@@ -1,56 +1,56 @@
 # claude-toolkit
 
-Ma configuration perso pour [Claude Code](https://docs.anthropic.com/en/docs/claude-code), versionnee dans un repo Git.
+My personal [Claude Code](https://docs.anthropic.com/en/docs/claude-code) configuration, versioned in a Git repo.
 
-## Pourquoi ?
+## Why?
 
-Claude Code stocke sa config dans `~/.claude/` : instructions globales, settings, hooks, skills, commands... Probleme : c'est local, pas versionne, et si on change de machine on repart de zero.
+Claude Code stores its config in `~/.claude/`: global instructions, settings, hooks, skills, commands... Problem: it's local, not versioned, and switching machines means starting from scratch.
 
-Ce repo centralise tout ca. Un `git clone` + `./install.sh` et c'est configure — meme config partout, toujours a jour.
+This repo centralizes everything. A `git clone` + `./install.sh` and you're set — same config everywhere, always up to date.
 
-## Ce qu'il contient
+## What's inside
 
-### Instructions globales (`instructions/`)
+### Global instructions (`instructions/`)
 
-Les fichiers `CLAUDE.md` et includes qui s'appliquent a **tous les projets**. C'est la qu'on met les regles transversales : conventions, outils a utiliser, comportements par defaut.
+`CLAUDE.md` and included files that apply to **every project**. This is where cross-project rules go: conventions, tools to use, default behaviors.
 
-- **CLAUDE.md** — point d'entree, inclut les autres fichiers via `@`
-- **RTK.md** — instructions pour [RTK](https://github.com/rtk-ai/rtk) (Rust Token Killer), un proxy CLI qui reduit de 60-90% la consommation de tokens sur les commandes shell
+- **CLAUDE.md** — entry point, includes other files via `@`
+- **RTK.md** — instructions for [RTK](https://github.com/rtk-ai/rtk) (Rust Token Killer), a CLI proxy that cuts token usage by 60-90% on shell commands
 
 ### Hooks (`hooks/`)
 
-Scripts executes automatiquement par Claude Code a certains moments (avant un outil, apres une commande, etc.).
+Scripts automatically executed by Claude Code at specific moments (before a tool call, after a command, etc.).
 
 | Hook | Role |
 |---|---|
-| `rtk-rewrite.sh` | Reecrit les commandes Bash via RTK pour economiser des tokens |
-| `block-dangerous-rm.sh` | Bloque les `rm -rf /`, `rm -rf ~`, `rm -rf *` et autres suppressions dangereuses |
-| `block-git-danger.sh` | Bloque le force push et les commits/push/merge/rebase/reset sur main/master |
-| `block-env-bash.sh` | Bloque l'acces aux fichiers `.env` contenant des secrets |
+| `rtk-rewrite.sh` | Rewrites Bash commands through RTK to save tokens |
+| `block-dangerous-rm.sh` | Blocks `rm -rf /`, `rm -rf ~`, `rm -rf *` and other dangerous deletions |
+| `block-git-danger.sh` | Blocks force push and commit/push/merge/rebase/reset on main/master |
+| `block-env-bash.sh` | Blocks access to `.env` files containing secrets |
 
 ### Commands (`commands/`)
 
-Slash commands reutilisables, invocables avec `/nom-de-la-commande` dans Claude Code.
+Reusable slash commands, invocable with `/command-name` in Claude Code.
 
-| Commande | Description |
+| Command | Description |
 |---|---|
-| `/confidence` | Boucle de validation iterative — evalue les changements avec un score 0-100, corrige, et boucle jusqu'au seuil |
-| `/build` | Execute un plan d'implementation |
-| `/plan_w_team` | Cree un plan detaille avec orchestration d'equipe (agent teams ou subagents) |
-| `/build_w_team` | Execute un plan en deployant des agent teams (sessions Claude Code paralleles) |
+| `/confidence` | Iterative validation loop — scores changes 0-100, fixes weaknesses, loops until threshold |
+| `/build` | Execute an implementation plan |
+| `/plan_w_team` | Create a detailed plan with team orchestration (agent teams or subagents) |
+| `/build_w_team` | Execute a plan by deploying agent teams (parallel Claude Code sessions) |
 
 ### Skills (`skills/`)
 
-Skills custom en `.md` — des prompts specialises. Pour l'instant vide, a remplir au fur et a mesure.
+Custom skills as `.md` files — specialized prompts. Empty for now, to be filled over time.
 
 ### Settings (`settings.json`)
 
-La config Claude Code elle-meme :
+The Claude Code configuration itself:
 
-- **Mode auto** — pas de prompts de permission a chaque outil
-- **Thinking active** — reflexion etendue par defaut
-- **Hooks de securite** — block dangerous rm, git danger, env access
-- **Hook RTK** — rewrite automatique des commandes Bash
+- **Auto mode** — no permission prompts on every tool call
+- **Thinking enabled** — extended thinking on by default
+- **Safety hooks** — block dangerous rm, git danger, env access
+- **RTK hook** — automatic Bash command rewriting
 - **Plugins** — commit-commands, code-review, pr-review-toolkit, frontend-design, code-simplifier, seo-analysis-monitoring
 
 ## Structure
@@ -58,31 +58,31 @@ La config Claude Code elle-meme :
 ```
 claude-toolkit/
 ├── instructions/
-│   ├── CLAUDE.md              # Instructions globales (inclut RTK.md)
-│   └── RTK.md                 # Config RTK (token savings)
+│   ├── CLAUDE.md              # Global instructions (includes RTK.md)
+│   └── RTK.md                 # RTK config (token savings)
 ├── hooks/
-│   ├── rtk-rewrite.sh         # Hook de reecriture RTK
-│   ├── block-dangerous-rm.sh  # Bloque rm dangereux
-│   ├── block-git-danger.sh    # Bloque force push + ops sur main
-│   └── block-env-bash.sh      # Bloque acces .env
+│   ├── rtk-rewrite.sh         # RTK rewrite hook
+│   ├── block-dangerous-rm.sh  # Blocks dangerous rm
+│   ├── block-git-danger.sh    # Blocks force push + ops on main
+│   └── block-env-bash.sh      # Blocks .env access
 ├── commands/
-│   ├── confidence.md          # /confidence — boucle de validation
-│   ├── build.md               # /build — execute un plan
-│   ├── plan_w_team.md         # /plan_w_team — cree un plan avec equipe
-│   └── build_w_team.md        # /build_w_team — execute avec agent teams
-├── skills/                     # Skills custom (.md)
-├── settings.json               # Settings Claude Code
-├── install.sh                  # Script d'installation (symlinks)
+│   ├── confidence.md          # /confidence — validation loop
+│   ├── build.md               # /build — execute a plan
+│   ├── plan_w_team.md         # /plan_w_team — create plan with team
+│   └── build_w_team.md        # /build_w_team — execute with agent teams
+├── skills/                     # Custom skills (.md)
+├── settings.json               # Claude Code settings
+├── install.sh                  # Installation script (symlinks)
 └── README.md
 ```
 
 ## Installation
 
-### Prerequis
+### Prerequisites
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installe
-- [rtk](https://github.com/rtk-ai/rtk#installation) installe (`cargo install rtk`)
-- `jq` installe (`brew install jq`)
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
+- [rtk](https://github.com/rtk-ai/rtk#installation) installed (`cargo install rtk`)
+- `jq` installed (`brew install jq`)
 
 ### Setup
 
@@ -92,7 +92,7 @@ cd ~/code/perso/claude-toolkit
 ./install.sh
 ```
 
-Le script cree des symlinks de `~/.claude/` vers ce repo :
+The script creates symlinks from `~/.claude/` to this repo:
 
 | Source | Symlink |
 |---|---|
@@ -103,41 +103,41 @@ Le script cree des symlinks de `~/.claude/` vers ce repo :
 | `skills/*.md` | `~/.claude/skills/*.md` |
 | `settings.json` | `~/.claude/settings.json` |
 
-Les fichiers existants sont sauvegardes en `.bak` avant d'etre remplaces.
+Existing files are backed up as `.bak` before being replaced.
 
-Relance Claude Code apres l'install.
+Restart Claude Code after install.
 
-## Usage au quotidien
+## Daily usage
 
-### Modifier la config
+### Edit config
 
-Edite les fichiers **dans ce repo**, pas dans `~/.claude/` (ce sont des symlinks). Puis :
+Edit files **in this repo**, not in `~/.claude/` (those are symlinks). Then:
 
 ```bash
 git add -A && git commit -m "update config" && git push
 ```
 
-Sur une autre machine : `git pull` et c'est a jour.
+On another machine: `git pull` and you're up to date.
 
-### Ajouter une commande
+### Add a command
 
-Cree un `.md` dans `commands/` puis relance `./install.sh` pour creer le symlink.
+Create a `.md` in `commands/` then re-run `./install.sh` to create the symlink.
 
-### Ajouter une skill
+### Add a skill
 
-Cree un `.md` dans `skills/` puis relance `./install.sh` pour creer le symlink.
+Create a `.md` in `skills/` then re-run `./install.sh` to create the symlink.
 
-### Ajouter une instruction globale
+### Add a global instruction
 
-Cree un `.md` dans `instructions/`, puis ajoute `@nom-du-fichier.md` dans `instructions/CLAUDE.md`. Relance `./install.sh` si c'est un nouveau fichier a symlinker.
+Create a `.md` in `instructions/`, then add `@filename.md` in `instructions/CLAUDE.md`. Re-run `./install.sh` if it's a new file to symlink.
 
-### Synchro entre machines
+### Sync across machines
 
 ```bash
-# Machine A : push les changements
+# Machine A: push changes
 git push
 
-# Machine B : recupere
+# Machine B: pull
 git pull
-# Pas besoin de relancer install.sh — les symlinks pointent deja vers les bons fichiers
+# No need to re-run install.sh — symlinks already point to the right files
 ```
