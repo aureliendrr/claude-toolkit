@@ -12,6 +12,33 @@
             "command": "$HOME/.claude/hooks/rtk-rewrite.sh"
           }
         ]
+      },
+      {
+        "matcher": "Bash(rm *)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/block-dangerous-rm.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash(git *)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/block-git-danger.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash(*.env*)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/block-env-bash.sh"
+          }
+        ]
       }
     ]
   },

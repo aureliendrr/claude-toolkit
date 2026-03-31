@@ -23,6 +23,26 @@ backup_and_link() {
   echo "  ✓ $target → $source"
 }
 
+link_dir_contents() {
+  local src_dir="$1"
+  local dst_dir="$2"
+  local label="$3"
+
+  echo ""
+  echo "[$label]"
+  if [ -d "$src_dir" ] && [ "$(ls -A "$src_dir" | grep -v .gitkeep)" ]; then
+    mkdir -p "$dst_dir"
+    for file in "$src_dir"/*; do
+      [ -f "$file" ] || continue
+      name="$(basename "$file")"
+      [ "$name" = ".gitkeep" ] && continue
+      backup_and_link "$file" "$dst_dir/$name"
+    done
+  else
+    echo "  (empty — add files and re-run)"
+  fi
+}
+
 echo "Installing claude-toolkit..."
 echo ""
 
@@ -43,22 +63,17 @@ backup_and_link "$TOOLKIT_DIR/instructions/RTK.md" "$CLAUDE_DIR/RTK.md"
 echo ""
 echo "[hooks]"
 mkdir -p "$CLAUDE_DIR/hooks"
-backup_and_link "$TOOLKIT_DIR/hooks/rtk-rewrite.sh" "$CLAUDE_DIR/hooks/rtk-rewrite.sh"
+for hook in "$TOOLKIT_DIR/hooks"/*.sh; do
+  [ -f "$hook" ] || continue
+  name="$(basename "$hook")"
+  backup_and_link "$hook" "$CLAUDE_DIR/hooks/$name"
+done
 
-# Skills (link the whole directory)
-echo ""
-echo "[skills]"
-if [ -d "$TOOLKIT_DIR/skills" ] && [ "$(ls -A "$TOOLKIT_DIR/skills" | grep -v .gitkeep)" ]; then
-  # Link individual skill files (not the directory, to not break other things in ~/.claude/)
-  for skill in "$TOOLKIT_DIR/skills"/*.md; do
-    [ -f "$skill" ] || continue
-    name="$(basename "$skill")"
-    mkdir -p "$CLAUDE_DIR/skills"
-    backup_and_link "$skill" "$CLAUDE_DIR/skills/$name"
-  done
-else
-  echo "  (no skills yet — add .md files to skills/ and re-run)"
-fi
+# Commands
+link_dir_contents "$TOOLKIT_DIR/commands" "$CLAUDE_DIR/commands" "commands"
+
+# Skills
+link_dir_contents "$TOOLKIT_DIR/skills" "$CLAUDE_DIR/skills" "skills"
 
 echo ""
 echo "Done! Restart Claude Code for changes to take effect."
