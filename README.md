@@ -23,7 +23,7 @@ settings.json     # Claude Code settings (plugins, hooks, preferences)
 
 ```bash
 # Clone le repo
-git clone git@github.com:<ton-user>/claude-toolkit.git ~/code/perso/claude-toolkit
+git clone git@github.com:aureliendrr/claude-toolkit.git ~/code/perso/claude-toolkit
 
 # Lance l'install
 cd ~/code/perso/claude-toolkit
