@@ -72,8 +72,20 @@ done
 # Commands
 link_dir_contents "$TOOLKIT_DIR/commands" "$CLAUDE_DIR/commands" "commands"
 
-# Skills
-link_dir_contents "$TOOLKIT_DIR/skills" "$CLAUDE_DIR/skills" "skills"
+# Skills (each skill is a directory with SKILL.md inside)
+echo ""
+echo "[skills]"
+mkdir -p "$CLAUDE_DIR/skills"
+has_skills=false
+for skill_dir in "$TOOLKIT_DIR/skills"/*/; do
+  [ -d "$skill_dir" ] || continue
+  name="$(basename "$skill_dir")"
+  backup_and_link "$skill_dir" "$CLAUDE_DIR/skills/$name"
+  has_skills=true
+done
+if [ "$has_skills" = false ]; then
+  echo "  (empty — add skill directories and re-run)"
+fi
 
 echo ""
 echo "Done! Restart Claude Code for changes to take effect."

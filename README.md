@@ -41,7 +41,15 @@ Reusable slash commands, invocable with `/command-name` in Claude Code.
 
 ### Skills (`skills/`)
 
-Custom skills as `.md` files — specialized prompts. Empty for now, to be filled over time.
+Persona-based skills that adapt to any project via its `CLAUDE.md`. Each skill is a directory with a `SKILL.md` inside.
+
+| Skill | Role |
+|---|---|
+| `/product-manager` | PM — feature evaluation, prioritization, specs, user stories |
+| `/senior-dev` | Senior developer — implementation, bug fixes, refactoring, testing |
+| `/ui-ux-designer` | UI/UX — design audits, visual consistency, Playwright verification |
+| `/seo-manager` | SEO — technical SEO, keyword research, on-page optimization |
+| `/legal` | Legal — GDPR, cookies, privacy policy, terms of service, compliance |
 
 ### Settings (`settings.json`)
 
@@ -70,7 +78,12 @@ claude-toolkit/
 │   ├── build.md               # /build — execute a plan
 │   ├── plan_w_team.md         # /plan_w_team — create plan with team
 │   └── build_w_team.md        # /build_w_team — execute with agent teams
-├── skills/                     # Custom skills (.md)
+├── skills/
+│   ├── product-manager/        # /product-manager — PM persona
+│   ├── senior-dev/             # /senior-dev — Developer persona
+│   ├── ui-ux-designer/         # /ui-ux-designer — Designer persona
+│   ├── seo-manager/            # /seo-manager — SEO persona
+│   └── legal/                  # /legal — Legal expert persona
 ├── settings.json               # Claude Code settings
 ├── install.sh                  # Installation script (symlinks)
 └── README.md
@@ -125,7 +138,7 @@ Create a `.md` in `commands/` then re-run `./install.sh` to create the symlink.
 
 ### Add a skill
 
-Create a `.md` in `skills/` then re-run `./install.sh` to create the symlink.
+Create a directory in `skills/` with a `SKILL.md` inside, then re-run `./install.sh` to create the symlink.
 
 ### Add a global instruction
 
