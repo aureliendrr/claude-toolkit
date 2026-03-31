@@ -26,7 +26,15 @@ backup_and_link() {
 echo "Installing claude-toolkit..."
 echo ""
 
+# Ensure ~/.claude exists
+mkdir -p "$CLAUDE_DIR"
+
+# Settings
+echo "[settings]"
+backup_and_link "$TOOLKIT_DIR/settings.json" "$CLAUDE_DIR/settings.json"
+
 # Instructions
+echo ""
 echo "[instructions]"
 backup_and_link "$TOOLKIT_DIR/instructions/CLAUDE.md" "$CLAUDE_DIR/CLAUDE.md"
 backup_and_link "$TOOLKIT_DIR/instructions/RTK.md" "$CLAUDE_DIR/RTK.md"

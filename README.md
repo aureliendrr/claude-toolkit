@@ -1,28 +1,54 @@
 # claude-toolkit
 
-Personal Claude Code configuration — instructions, hooks, and skills versioned in one place.
+Personal Claude Code configuration — instructions, hooks, skills, and settings versioned in one place.
 
 ## Structure
 
 ```
 instructions/     # Global CLAUDE.md + included files (RTK.md, etc.)
-hooks/            # Hook scripts (referenced by settings.json)
+hooks/            # Hook scripts (rtk-rewrite, etc.)
 skills/           # Custom skills (.md files)
+settings.json     # Claude Code settings (plugins, hooks, preferences)
 ```
 
-## Setup
+## Installation sur un nouveau Mac
+
+### Prérequis
+
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installé
+- [rtk](https://github.com/rtk-ai/rtk#installation) installé (pour le hook de token savings)
+- `jq` installé (`brew install jq`)
+
+### Setup
 
 ```bash
-chmod +x install.sh
+# Clone le repo
+git clone git@github.com:<ton-user>/claude-toolkit.git ~/code/perso/claude-toolkit
+
+# Lance l'install
+cd ~/code/perso/claude-toolkit
 ./install.sh
 ```
 
-This creates symlinks from `~/.claude/` to this repo. Existing files are backed up as `.bak`.
+Le script :
+1. Crée `~/.claude/` si besoin
+2. Symlink `settings.json` (plugins, hooks, préférences)
+3. Symlink `CLAUDE.md` + `RTK.md` (instructions globales)
+4. Symlink le hook `rtk-rewrite.sh`
+5. Symlink les skills custom (s'il y en a)
 
-## Adding a skill
+Les fichiers existants sont sauvegardés en `.bak`.
 
-Drop a `.md` file in `skills/`, then re-run `./install.sh`.
+### Après l'install
 
-## Note
+Relance Claude Code — tout est pris en compte automatiquement.
 
-`settings.json` is NOT managed here (it contains local preferences and plugin toggles that vary per machine). Edit it directly in `~/.claude/settings.json`.
+## Ajouter une skill
+
+1. Crée un fichier `.md` dans `skills/`
+2. Relance `./install.sh`
+
+## Modifier les settings
+
+Edite `settings.json` dans ce repo (pas dans `~/.claude/`, c'est un symlink).
+Commit + push pour garder la synchro entre machines.
